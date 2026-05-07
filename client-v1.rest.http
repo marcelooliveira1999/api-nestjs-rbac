@@ -1,0 +1,200 @@
+@url = http://localhost:3000/api/v1
+@contentType = application/json
+
+# @name login
+# @prompt email Enter your e-mail
+# @prompt password Enter your password
+POST {{url}}/auth/login HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+    "email": "{{email}}",
+    "password": "{{password}}"
+}
+
+###
+@token = Bearer {{login.response.body.accessToken}}
+
+# @name user_create
+POST {{url}}/user HTTP/1.1
+Content-Type: {{contentType}}
+Authorization: {{token}}
+
+{
+    "name": "Jhon Doe",
+    "email": "jhon.doe@gmail.com",
+    "password": "12345678"
+}
+
+###
+
+# @name user_findAll
+GET {{url}}/user HTTP/1.1
+Content-Type: {{contentType}}
+Authorization: {{token}}
+
+###
+
+# @name user_findOne
+GET {{url}}/user/__UUID__ HTTP/1.1
+Content-Type: {{contentType}}
+Authorization: {{token}}
+
+###
+
+# @name user_update
+PATCH  {{url}}/user/__UUID__ HTTP/1.1
+Content-Type: {{contentType}}
+Authorization: {{token}}
+
+{
+    "name": "Jhon Doe Updated"
+}
+
+###
+
+# @name user_update_roles
+PATCH  {{url}}/user/__UUID__/roles HTTP/1.1
+Content-Type: {{contentType}}
+Authorization: {{token}}
+
+{
+    "roles": [
+        __UUID__
+    ]
+}
+
+###
+
+# @name user_delete
+DELETE  {{url}}/user/__UUID__ HTTP/1.1
+Content-Type: {{contentType}}
+Authorization: {{token}}
+
+###
+
+# @name role_create
+POST {{url}}/role HTTP/1.1
+Content-Type: {{contentType}}
+Authorization: {{token}}
+
+{
+    "name": "admin",
+    "permissions": [
+        __UUID__
+    ]
+}
+
+###
+
+# @name role_findAll
+GET {{url}}/role HTTP/1.1
+Content-Type: {{contentType}}
+Authorization: {{token}}
+
+###
+
+# @name role_findOne
+GET {{url}}/role/__UUID__ HTTP/1.1
+Content-Type: {{contentType}}
+Authorization: {{token}}
+
+###
+
+# @name role_update
+PATCH {{url}}/role/__UUID__ HTTP/1.1
+Content-Type: {{contentType}}
+Authorization: {{token}}
+
+{
+    "name": "Admin"
+}
+
+###
+
+# @name role_update_permissions
+PATCH {{url}}/role/__UUID__/permissions HTTP/1.1
+Content-Type: {{contentType}}
+Authorization: {{token}}
+
+{
+    "permissions": [
+        __UUID__
+    ]
+}
+
+###
+
+# @name role_delete
+DELETE {{url}}/role/__UUID__ HTTP/1.1
+Content-Type: {{contentType}}
+Authorization: {{token}}
+
+###
+
+# @name permission_findAll
+GET {{url}}/permission?limit=50 HTTP/1.1
+Content-Type: {{contentType}}
+Authorization: {{token}}
+
+###
+
+# @name screen_create
+POST {{url}}/screen HTTP/1.1
+Content-Type: {{contentType}}
+Authorization: {{token}}
+
+{
+    "name": "usuario",
+    "label": "Usuário",
+    "route": "/usuario",
+    "parentId": "__UUID__",
+    "permissions": [
+        "__UUID__"
+    ] 
+}
+
+###
+
+# @name screen_findAll
+GET {{url}}/screen HTTP/1.1
+Content-Type: {{contentType}}
+Authorization: {{token}}
+
+###
+
+# @name screen_findOne
+GET {{url}}/screen/__UUID__ HTTP/1.1
+Content-Type: {{contentType}}
+Authorization: {{token}}
+
+###
+
+# @name screen_update
+PATCH {{url}}/screen/__UUID__ HTTP/1.1
+Content-Type: {{contentType}}
+Authorization: {{token}}
+
+{
+    "label": "Usuário"
+}
+
+###
+
+# @name screen_delete
+DELETE {{url}}/screen/8b0dc7b3-771d-47f3-b0c1-759fa051fbc6 HTTP/1.1
+Content-Type: {{contentType}}
+Authorization: {{token}}
+
+###
+
+# @name screen_update_permissions
+PATCH {{url}}/screen/__UUID__ HTTP/1.1
+Content-Type: {{contentType}}
+Authorization: {{token}}
+
+{
+    "permissions": [
+        __UUID__
+    ]
+}
